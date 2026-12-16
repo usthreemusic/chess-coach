@@ -24,6 +24,13 @@
 <main>
   <div class="empty" id="status" hidden></div>
   <div id="train" hidden>
+    <details class="filter-menu" id="filter-menu">
+      <summary>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>
+        <span>Filters</span>
+        <span class="filter-active" id="filter-active" aria-hidden="true" hidden></span><span class="visually-hidden" id="filter-active-sr"></span>
+        <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
     <div class="filters">
       <select id="filter-mode" aria-label="Puzzles">
         <option value="games">From my games</option>
@@ -39,6 +46,7 @@
       <select id="filter-phase" aria-label="Game phase"></select>
       <select id="filter-weakness" aria-label="Weakness" hidden></select>
     </div>
+    </details>
     <p class="summary" id="counts"></p>
     <details class="counts-help">
       <summary>What do these numbers mean?</summary>
@@ -52,18 +60,28 @@
       <div class="train-col">
         <div id="board"></div>
         <div id="wrong-badge" aria-hidden="true" hidden>&#10005;&#xFE0E;</div>
+        <div class="board-controls">
+          <button id="retry" class="icon-button" aria-label="Try again now" title="Try again now" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4v5h-5"/></svg>
+          </button>
+          <button id="hint" class="icon-button" aria-label="Hint" title="Hint">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.07-1.2 1.9V14.5"/><path d="M12 18.5v.01"/></svg>
+          </button>
+          <button id="show-answer" class="icon-button" aria-label="Show answer" title="Show answer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button id="next" class="icon-button" aria-label="Next puzzle" title="Next puzzle" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5v13L15 12z"/><path d="M19 5v14"/></svg>
+          </button>
+        </div>
       </div>
       <div class="side">
         <p id="prompt"></p>
-        <p class="muted" id="checklist" hidden></p>
         <p class="muted" id="puzzle-meta"></p>
         <div id="result"></div>
         <div class="controls">
-          <button id="hint">Hint</button>
-          <button id="show-answer">Show answer</button>
           <button id="play-line" hidden>Play the best line</button>
           <button id="explain" hidden>Why is it best?</button>
-          <button id="next" hidden>Next puzzle</button>
         </div>
         <div id="why" hidden></div>
         <p id="review-line"><a id="review-link">Review this game</a></p>

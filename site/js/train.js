@@ -4,7 +4,6 @@ import { ready, onRefresh, noGamesText } from "./app.js";
 import { loadPuzzles, loadThemed, loadGames, syncStatus } from "./core/data.js";
 import { phaseOf } from "./core/chessutil.js";
 import { explainLine } from "./core/explain.js";
-import { checklistFor } from "./core/coach.js";
 import { createEngine } from "./core/engine.js";
 
 const $ = (id) => document.getElementById(id);
@@ -206,6 +205,14 @@ function syncFilterControls() {
   $("filter-tag").hidden = isThemed();
   $("filter-phase").hidden = isThemed();
   $("filter-weakness").hidden = !isThemed();
+  // How many filters narrow the selection, shown on the closed Filters bar.
+  const narrowing = isThemed()
+    ? [filters.weakness]
+    : [filters.opening, filters.colour === "both" ? "all" : filters.colour, filters.tag, filters.phase];
+  const active = narrowing.filter((v) => v !== "all").length + (isThemed() ? 1 : 0);
+  $("filter-active").textContent = active ? String(active) : "";
+  $("filter-active").hidden = !active;
+  $("filter-active-sr").textContent = active ? ` (${active} active)` : "";
 }
 
 // result: "up" (solved first try), "same" (solved with a hint) or "down" (a wrong move, or the answer shown)
@@ -416,6 +423,7 @@ function markWrong(square) {
 function clearWrong() {
   $("wrong-badge").hidden = true;
   $("board").classList.remove("bad-move");
+  $("retry").hidden = true;
 }
 
 // The opponent's best answer to a wrong move and their follow-up, as UCI moves. Empty when the
@@ -452,9 +460,13 @@ function wrong(san, after, squares) {
     });
     markWrong(squares[1]);
     const token = ++playToken;
+    // The retry button skips the wait and puts the piece back at once.
+    $("retry").hidden = false;
+    $("retry").onclick = () => reset();
     const started = Date.now();
     const reset = () => {
       if (token !== playToken) return;
+      playToken++; // a reset run early by the retry button cancels the timed one
       clearWrong();
       board.setAutoShapes([]);
       if (!answered) setMovable(true);
@@ -669,10 +681,6 @@ function showPuzzle(puzzle) {
       `${formatDate(puzzle.end_time * 1000)} · ${puzzle.time_class} · ${puzzle.opening_family} · ${puzzle.opening || "Unknown opening"} · you are ${colour}`;
     $("review-link").href = `review.html?id=${encodeURIComponent(puzzle.game_id)}&ply=${puzzle.ply}`;
   }
-  // The pre-move question for the chosen mistake type (Heisman-style safety check)
-  const checklist = !isThemed() && filters.tag !== "all" ? checklistFor(filters.tag) : null;
-  $("checklist").textContent = checklist || "";
-  $("checklist").hidden = !checklist;
   updateCounts();
 }
 

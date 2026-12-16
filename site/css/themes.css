@@ -529,3 +529,31 @@
   /* Keep the open/close triangle on the Train help line: the flex rule above removes it. */
   :root[data-theme] .counts-help summary { display: list-item; min-height: 0; padding: 12px 0; }
 }
+
+/* ====================================================================
+   TRAIN ICON BUTTONS AND FILTER BAR. --icon is white only where white reads on the
+   theme's button colour (4.5:1); none of the light-button themes pass, so each uses its
+   strongest palette colour instead: pastel ink #2a1a5e (14.9:1 on white, 9.2:1 on yellow),
+   win95 navy #000080 (8.8:1 on #c0c0c0), DOS blue #0000aa (5.7:1 on #aaa). Plain uses its
+   accent green (5.1:1 on white) and white in dark mode (15.8:1).
+   ==================================================================== */
+:root[data-theme="pastel"] { --icon: #2a1a5e; }
+:root[data-theme="win95"] { --icon: #000080; }
+:root[data-theme="dos"] { --icon: #0000aa; }
+:root[data-theme="pastel"] .filter-menu > summary { background: #fff; border: 3px solid #2a1a5e; border-radius: 6px; box-shadow: 3px 3px 0 #2a1a5e; font-weight: 400; font-size: 20px; }
+:root[data-theme="pastel"] .filter-menu[open] > summary { background: #ffe9a8; }
+:root[data-theme="pastel"] .filter-active { background: #f25ca2; color: #fff; border: 2px solid #2a1a5e; font-size: 14px; }
+:root[data-theme="win95"] .filter-menu > summary { background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; border-radius: 0; box-shadow: inset -1px -1px 0 #808080; font-weight: 700; }
+:root[data-theme="win95"] .filter-menu[open] > summary { border-color: #404040 #fff #fff #404040; box-shadow: inset 1px 1px 0 #808080; }
+:root[data-theme="win95"] .filter-active { background: #000080; color: #fff; border-radius: 0; }
+:root[data-theme="dos"] .filter-menu > summary { background: #aaaaaa; color: #0000aa; border: 2px solid #fff; border-radius: 0; box-shadow: 4px 4px 0 #000; font-weight: 400; font-size: 22px; text-transform: uppercase; }
+:root[data-theme="dos"] .filter-menu[open] > summary { background: #fff; }
+:root[data-theme="dos"] .filter-active { background: #0000aa; color: #ffff55; border-radius: 0; font-size: 18px; }
+:root[data-theme="dos"] .filter-menu .filters { margin-top: 12px; }
+:root[data-theme="pastel"] .board-controls, :root[data-theme="dos"] .board-controls { margin-top: 14px; }
+:root[data-theme="dos"] .board-controls { margin-top: 18px; gap: 12px; }
+@media (max-width: 600px) {
+  :root[data-theme] .filter-menu > summary { display: flex; }
+  :root[data-theme] .filter-menu { margin-bottom: 8px; }
+}
+
