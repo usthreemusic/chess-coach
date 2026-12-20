@@ -9,7 +9,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const core = (name) => import(pathToFileURL(path.join(ROOT, "site/js/core", name)).href);
 const { Chess } = await import(pathToFileURL(path.join(ROOT, "site/vendor/chess.js")).href);
 const { CONFIG } = await core("config.js");
-const { normaliseGame, myResult, openingName, openingFamily } = await core("normalise.js");
+const { normaliseGame, myResult, openingName, openingFamily, openingTitle } = await core("normalise.js");
 const { classify, clocksFromPgn, analyseGame } = await core("analyse.js");
 const { terminalState } = await core("chessutil.js");
 const { tagMistake } = await core("themes.js");
@@ -20,6 +20,7 @@ const { explainLine } = await core("explain.js");
 const { buildCoach, checklistFor, CHECKLISTS } = await core("coach.js");
 const patterns = await core("patterns.js");
 const { buildScript, focusPuzzles, uciFromSan, WAIT_TEXT } = await core("coachscript.js");
+const { pickTarget, squareAt, placement, buildReport, issueUrl } = await core("bugreport.js");
 const { winsMaterial } = await core("themes.js");
 
 // ---- tiny harness ---------------------------------------------------------------------------
@@ -923,6 +924,50 @@ test("coach script: focus examples are filtered by tag, costliest first, one per
   eq(focusPuzzles(other, [mk("9", "g8", 10, []), mk("10", "g8", 20, undefined), mk("11", "g7", 5, ["hung_piece"])], games8).map((p) => p.id), ["10", "9"]); // untagged only; the second from the same game fills up
   eq(uciFromSan(new Chess().fen(), "Nf3"), "g1f3");
   eq(uciFromSan(new Chess().fen(), "Qh5"), null);
+});
+
+test("openingTitle drops chess.com's move list and keeps the variation", () => {
+  for (const [name, want] of [
+    ["Caro Kann Defense 2.Nc3 d5", "Caro Kann Defense"],
+    ["Caro Kann Defense Advance Variation 3...Bf5", "Caro Kann Defense Advance Variation"],
+    ["Caro Kann Defense Advance Short Variation with 4 Nf3...e6 5.Be2 Ne7", "Caro Kann Defense Advance Short Variation"],
+    ["Saragossa Opening", "Saragossa Opening"], ["2.Nc3", ""], ["", ""], [undefined, ""],
+  ]) eq(openingTitle(name), want, String(name));
+});
+
+test("puzzle move number (half the ply, rounded up) matches the position's own move number", () => {
+  ok(allPuzzles.length > 0, "has puzzles");
+  for (const p of allPuzzles) eq(Math.ceil(p.ply / 2), new Chess(p.fen).moveNumber(), p.id);
+});
+
+test("bug report: a tap picks the innermost item, and a floating panel hides what is under it", () => {
+  const item = (label, x, y, w, h, floating = false) => ({ label, floating, rect: { x, y, w, h } });
+  const page = [item("main", 0, 0, 100, 100), item("button", 10, 10, 20, 20), item("wrap", 50, 50, 10, 10), item("inner", 50, 50, 10, 10), item("chat", 0, 0, 40, 40, true)];
+  eq(pickTarget(page, 15, 15).label, "chat");
+  eq(pickTarget(page.slice(0, 4), 15, 15).label, "button");
+  eq(pickTarget(page, 55, 55).label, "inner");
+  eq(pickTarget(page, 200, 5), null);
+});
+
+test("bug report: squares and board position, from either side", () => {
+  const r = { x: 100, y: 50, w: 80, h: 80 };
+  eq(squareAt(r, "white", 101, 51), "a8");
+  eq(squareAt(r, "white", 145, 95), "e4");
+  eq(squareAt(r, "black", 101, 51), "h1");
+  eq(squareAt(r, "black", 180, 130), "a8");
+  const start = new Chess();
+  const names = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
+  const pieces = start.board().flat().filter(Boolean).map((p) => ({ square: p.square, colour: p.color === "w" ? "white" : "black", role: names[p.type] }));
+  eq(placement(pieces), start.fen().split(" ")[0]);
+});
+
+test("bug report: the username is removed, and the address stays short enough for GitHub", () => {
+  const r = { text: "Label is wrong", target: { label: "text \"Player: Some_One\"", selector: "#a > `b`" }, page: "train.html", theme: "pastel", screen: "1 × 1", browser: "x", version: "v", user: "some_one" };
+  const { title, body } = buildReport(r);
+  eq(title, "[App] Label is wrong");
+  ok(!/some_one/i.test(body) && body.includes("[player]"), body);
+  ok(buildReport({ ...r, target: null }).body.includes("the page as a whole"), "no target");
+  ok(issueUrl({ ...r, text: "😀é ".repeat(700) }).length <= 7500, "long text is cut");
 });
 
 // ---- run ------------------------------------------------------------------------------------

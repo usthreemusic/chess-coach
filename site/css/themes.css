@@ -557,3 +557,21 @@
   :root[data-theme] .filter-menu { margin-bottom: 8px; }
 }
 
+
+/* ====================================================================
+   BUG REPORTER (js/bugreport.js). Title bar and buttons borrow the coach's rules above.
+   ==================================================================== */
+:root[data-theme="pastel"] .bug-launcher { background: #fff; color: #2a1a5e; }
+:root[data-theme="pastel"] .bug-dialog { border: 3px solid #2a1a5e; border-radius: 0; }
+:root[data-theme="pastel"] :is(.bug-shot, .bug-text) { border-color: #2a1a5e; border-radius: 0; }
+:root[data-theme="pastel"] .bug-link { color: #5b35c9; }
+:root[data-theme="win95"] .bug-launcher { background: #c0c0c0; border-color: #fff #404040 #404040 #fff; }
+:root[data-theme="win95"] .bug-dialog { background: #c0c0c0; border-color: #fff #404040 #404040 #fff; border-radius: 0; }
+:root[data-theme="win95"] :is(.bug-shot, .bug-text) { background: #fff; color: #000; border-color: #808080 #fff #fff #808080; border-radius: 0; }
+:root[data-theme="win95"] .bug-link { color: #000080; }
+:root[data-theme="dos"] .bug-launcher { background: #aaaaaa; color: #0000aa; border-color: #fff; }
+:root[data-theme="dos"] .bug-dialog { background: #0000aa; border: 4px double #fff; border-radius: 0; }
+:root[data-theme="dos"] .bug-shot { border-color: #fff; }
+:root[data-theme="dos"] .bug-text { background: #aaaaaa; color: #000; border-color: #fff; border-radius: 0; }
+:root[data-theme="dos"] .bug-note { color: #d0d0d0; }
+:root[data-theme="dos"] .bug-link { color: #ffff55; }

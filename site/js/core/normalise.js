@@ -14,6 +14,14 @@ export function openingName(ecoUrl) {
   return trimmed.slice(trimmed.lastIndexOf("/") + 1).replaceAll("-", " ");
 }
 
+/**
+ * The opening name without the moves chess.com adds to it, e.g. "Caro Kann Defense 2.Nc3 d5" -> "Caro Kann Defense".
+ * Beside a position from later in the game, those moves read as if they were the current ones.
+ */
+export function openingTitle(name) {
+  return (name || "").replace(/(^|\s+)(with\s+)?\d.*$/, "").trim();
+}
+
 /** Reduce an opening name to its family, e.g. "Caro Kann Defense Exchange Variation" -> "Caro Kann Defense". */
 export function openingFamily(name) {
   const words = (name || "").split(/\s+/).filter(Boolean);

@@ -363,3 +363,27 @@ input[type="text"] {
 }
 /* Room at the end of every page so the floating coach button never sits on the last controls. */
 main::after { content: ""; display: block; height: 72px; }
+
+/* Bug reporter (js/bugreport.js): a round button bottom-left that opens a form with a picture of the page */
+/* Below the coach (100), which covers it on phones and has its own bug button. */
+.coach-launcher.bug-launcher { z-index: 99; right: auto; left: 16px; background: var(--surface); color: var(--icon, var(--accent)); border-color: currentColor; }
+.bug-launcher .icon { width: 30px; height: 30px; }
+.coach-report { display: inline-flex; align-items: center; justify-content: center; }
+.coach-report .icon { width: 18px; height: 18px; }
+.bug-dialog {
+  width: min(860px, calc(100vw - 16px)); max-width: none; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px);
+  padding: 0; overflow: auto; background: var(--surface); color: var(--text); border: 2px solid var(--line); border-radius: 8px;
+}
+.bug-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.bug-form { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.bug-form p { margin: 0; }
+.bug-form label { font-weight: 600; }
+.bug-shot { min-height: 160px; max-height: 48vh; max-height: 48dvh; overflow: auto; background: var(--bg); border: 2px solid var(--line); cursor: crosshair; }
+.bug-frame { position: relative; }
+.bug-frame canvas { display: block; width: 100%; height: auto; }
+.bug-mark { position: absolute; border: 3px solid #e11d48; background: rgba(225, 29, 72, 0.18); box-shadow: 0 0 0 1px #fff; pointer-events: none; }
+.bug-mark[hidden] { display: none; }
+.bug-chosen { font-weight: 600; overflow-wrap: anywhere; }
+.bug-text { width: 100%; font: inherit; font-size: max(16px, 1em); color: var(--text); background: var(--surface); border: 2px solid var(--line); border-radius: 6px; padding: 8px 10px; resize: vertical; }
+.bug-note { color: var(--muted); font-size: 0.9em; }
+.bug-link { color: var(--accent); padding: 10px 0; }

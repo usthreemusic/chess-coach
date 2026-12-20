@@ -3,6 +3,7 @@ import { Chess } from "../vendor/chess.js";
 import { ready, onRefresh, noGamesText } from "./app.js";
 import { loadPuzzles, loadThemed, loadGames, syncStatus } from "./core/data.js";
 import { phaseOf } from "./core/chessutil.js";
+import { openingTitle } from "./core/normalise.js";
 import { explainLine } from "./core/explain.js";
 import { createEngine } from "./core/engine.js";
 
@@ -656,6 +657,7 @@ function showPuzzle(puzzle) {
   lastMove = startMove;
   const colour = colourOf(chess);
 
+  $("puzzle").dataset.puzzleId = puzzle.id; // for bug reports
   $("review-line").hidden = isThemed();
   $("credit").hidden = !isThemed();
   say();
@@ -678,7 +680,7 @@ function showPuzzle(puzzle) {
   } else {
     $("prompt").textContent = `You played ${puzzle.played_san} here (${puzzle.class}). Find a better move.`;
     $("puzzle-meta").textContent =
-      `${formatDate(puzzle.end_time * 1000)} · ${puzzle.time_class} · ${puzzle.opening_family} · ${puzzle.opening || "Unknown opening"} · you are ${colour}`;
+      `Move ${Math.ceil(puzzle.ply / 2)} · ${openingTitle(puzzle.opening) || "Unknown opening"} · ${formatDate(puzzle.end_time * 1000)} · ${puzzle.time_class} · you are ${colour}`;
     $("review-link").href = `review.html?id=${encodeURIComponent(puzzle.game_id)}&ply=${puzzle.ply}`;
   }
   updateCounts();

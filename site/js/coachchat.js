@@ -109,7 +109,15 @@ async function init() {
   const minimise = el("button", "coach-minimise", "−");
   minimise.type = "button";
   minimise.setAttribute("aria-label", "Minimise coach");
-  head.append(minimise);
+  // On phones the open coach covers the bug button, so the panel carries its own (see bugreport.js).
+  const report = el("button", "coach-minimise coach-report");
+  report.type = "button";
+  report.setAttribute("aria-label", "Report a bug");
+  report.title = "Report a bug";
+  const bug = document.querySelector(".bug-launcher svg");
+  if (bug) report.append(bug.cloneNode(true)); else report.textContent = "!";
+  report.addEventListener("click", () => window.dispatchEvent(new Event("report-bug")));
+  head.append(report, minimise);
   const log = el("div", "coach-log");
   log.setAttribute("role", "log");
   log.setAttribute("aria-live", "polite");
